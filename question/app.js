@@ -77,8 +77,47 @@ let result = remainder(5, 3);
 console.log('5を3で割った余りは'+ result +'です。');
 
 //Q10 スコープ
-function foo() {
-  let x = 1;
-}
-console.log(x);
 //変数ｘはスコープが関数内でしか参照できないローカル変数のため、関数外で実行できない。
+
+//応用編
+//Q1 標準組み込みオブジェクト
+let Number = Math.random()*10;
+let number = Math.floor(Number);
+console.log(number);
+
+//Q2 コールバック関数
+setTimeout(
+  function() {
+    console.log('Hello World!');
+  }, 3000);
+
+//Q3 if
+let num = 0;
+if(num > 0){
+console.log('num is greater than 0');
+} else if (num < 0){
+console.log('num is less than 0');
+} else {
+console.log('num is 0');
+}
+
+//Q4 for
+let numbers = [];
+for (let i = 0; i<100; i++){
+  numbers.push(i);
+};
+console.log(numbers);
+
+//Q5 for&if
+let mixed = [4, '2', 5, '8', '9', 0, 1];
+for (let i = 0; i < mixed.length; i++) {
+  if (typeof mixed[i] === 'number'){
+    if (mixed[i] % 2 === 0 ){
+      console.log('even');
+    } else {
+    console.log('odd');
+    }
+  } else {
+    console.log('not number');
+  }
+}
